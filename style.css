@@ -1,0 +1,99 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --ink: #0f2a43;        /* deep navy for the left panel and text */
+  --sky: #dfeaf3;        /* page background */
+  --paper: #ffffff;      /* form panel */
+  --sun: #f5b700;        /* single accent: buttons and counter */
+  --ok: #1f9d6b;         /* valid state */
+  --bad: #c93c3c;        /* error state */
+  --muted: #5d7186;
+}
+
+body {
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------- Card shell ---------- */
+.shell {
+  max-width: 980px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 42, 67, .18);
+}
+
+/* ---------- Left panel ---------- */
+.panel-left { background: var(--ink); color: #eaf2f9; }
+.brand { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: .5rem; }
+.lead-text { color: #a9bfd1; max-width: 30ch; }
+
+.counter { margin: 2rem 0 1.5rem; display: flex; align-items: baseline; gap: .75rem; }
+.counter #passedCount { font-size: 4.5rem; font-weight: 800; line-height: 1; color: var(--sun); }
+.counter .of { color: #a9bfd1; }
+
+.rules li {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .6rem 0;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  color: #a9bfd1;
+  transition: color .2s;
+}
+.rules .tick {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #5d7186; flex: none;
+  transition: background .2s, border-color .2s;
+}
+.rules li.met { color: #fff; }
+.rules li.met .tick {
+  background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat;
+  border-color: var(--ok);
+}
+
+/* ---------- Right panel / form ---------- */
+.panel-right { background: var(--paper); }
+.form-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem; }
+.form-label { font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
+
+.form-control { border: 2px solid #cfdbe6; border-radius: 10px; padding: .65rem .85rem; }
+.form-control:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(245, 183, 0, .45); }
+.form-control.is-valid { border-color: var(--ok); background-image: none; }
+.form-control.is-invalid { border-color: var(--bad); background-image: none; }
+
+/* Error / success text under each field */
+.feedback { min-height: 1.3rem; font-size: .85rem; margin-top: .3rem; color: var(--bad); }
+
+.btn-toggle { border: 2px solid #cfdbe6; border-left: 0; background: #f3f7fa; color: var(--ink); font-weight: 600; }
+
+/* ---------- Password strength meter ---------- */
+.meter { display: flex; gap: 4px; margin-top: .5rem; }
+.meter i { flex: 1; height: 5px; border-radius: 3px; background: #e1e9f0; transition: background .2s; }
+.meter[data-level="1"] i:nth-child(-n+1) { background: var(--bad); }
+.meter[data-level="2"] i:nth-child(-n+2) { background: #e08a1e; }
+.meter[data-level="3"] i:nth-child(-n+3) { background: #9bb82a; }
+.meter[data-level="4"] i:nth-child(-n+4) { background: var(--ok); }
+.meter-label { font-size: .8rem; color: var(--muted); min-height: 1.1rem; margin-top: .2rem; }
+
+/* ---------- Honeypot (off-screen, not display:none so bots still see it) ---------- */
+.hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+/* ---------- Buttons ---------- */
+.btn-join {
+  background: var(--sun); color: var(--ink); font-weight: 700;
+  border: 0; border-radius: 10px; padding: .8rem 1.4rem;
+}
+.btn-join:hover { background: #ffc61f; color: var(--ink); }
+.btn-join:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Success box ---------- */
+.success h2 { font-weight: 800; }
+.success p { color: var(--muted); max-width: 40ch; }
+
+/* Shake the form once when submit fails: motion answers the user's action */
+.shake { animation: shake .35s; }
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
